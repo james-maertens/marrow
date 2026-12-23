@@ -69,11 +69,17 @@ test "mods_menu_scrolls_long_lists" {
         assert false
         return
     }
-    assert last.y + last.h <= 240.0f32 - 34.0f32
+    assert last.y + last.h <= 240.0f32 - RT_MODS_MENU_FOOTER_H
 
     let none: Vec<kit_studio.ModRowData> = Vec.new<kit_studio.ModRowData>()
     mm_frame(mut ctx, mut st, none.view_of(), 0.0f32, 0.0f32, false, 0.0f32)
     assert mm_node(ctx, "mod:marrow/mods.done") is .Some(_)
+
+    // Tiny window must not panic or produce negative button dimensions.
+    ui.begin_frame_logical(mut ctx, 12i32, 12i32, 1.0f32, 0.0f32, 0.0f32, false, false, 0.0f32)
+    ui.set_owner_mod(mut ctx, "marrow")
+    rt_mods_menu_render(mut st, mut ctx, rows.view_of())
+    assert mm_node(ctx, "mod:marrow/mods.done") is .None
 }
 
 test "mods_menu_through_runtime_dispatch" {

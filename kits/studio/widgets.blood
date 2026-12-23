@@ -1354,8 +1354,14 @@ priv fn mod_list_impl(
         let _: f32 = ui.update_scrollbar_drag(mut ctx, id_prefix, marrow.rect(0.0f32, 0.0f32, 0.0f32, 0.0f32), 0.0f32, 0.0f32, 12.0f32)
         return ModListAction.None
     }
-    recessed_well(mut ctx, th, sr)
-    let inner: layout.Rect = layout.inset(sr, layout.edges_all(MOD_WELL_PAD))
+    if controls {
+        recessed_well(mut ctx, th, sr)
+    }
+    let inner: layout.Rect = if controls {
+        layout.inset(sr, layout.edges_all(MOD_WELL_PAD))
+    } else {
+        sr
+    }
     if layout.rect_is_empty(inner) {
         let _: f32 = ui.update_scrollbar_drag(mut ctx, id_prefix, marrow.rect(0.0f32, 0.0f32, 0.0f32, 0.0f32), 0.0f32, 0.0f32, 12.0f32)
         return ModListAction.None
