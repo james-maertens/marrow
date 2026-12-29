@@ -22,6 +22,12 @@ public final class Mc264DebugScreenTest {
     }
 
     public static void main(String[] args) {
+        ClassLoader loader = Mc264DebugScreenTest.class.getClassLoader();
+        if (loader.getResource("io/netty/handler/codec/EncoderException.class") == null
+            || loader.getResource("com/mojang/logging/LogUtils.class") == null) {
+            System.out.println("[Mc264DebugScreenTest] SKIP (requires full Minecraft runtime classpath)");
+            return;
+        }
         Mc264DebugScreen.onBeforeRebuildEntryList(null);
 
         Map<ResourceKey<DebugScreenEntry>, DebugScreenEntryStatus> statuses = new HashMap<>(
